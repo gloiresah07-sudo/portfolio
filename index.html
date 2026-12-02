@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light only">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Segoleine SAH · Portfolio BTS SIO SISR</title>
+  <meta name="description" content="Portfolio de Segoleine SAH : étudiante en BTS SIO option SISR, projets réseaux, cybersécurité et expérience en entreprise.">
+
+  <!-- Favicon SVG -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235E3FF5'/%3E%3Cstop offset='1' stop-color='%23FF7F5C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3ESS%3C/text%3E%3C/svg%3E">
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Feuille de style principale -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Fond ambiant coloré & animé pour le milieu et le bas de la page -->
+  <div class="page-ambient" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <span class="ambient-orb ambient-orb-1"></span>
+    <span class="ambient-orb ambient-orb-2"></span>
+    <span class="ambient-orb ambient-orb-3"></span>
+    <span class="ambient-orb ambient-orb-4"></span>
+    <canvas class="bg-particles" id="bgParticles"></canvas>
+  </div>
+
+  <!-- Barre de progression de lecture -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ============================ NAVIGATION ============================ -->
+  <div class="nav-wrap">
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#accueil" class="on">Accueil</a>
+      <a href="#competences">Compétences</a>
+      <a href="#entreprise">Stage</a>
+      <a href="#ecole">École</a>
+      <a href="#projets">Projets</a>
+      <a href="#dossier">Dossiers E5 &amp; E6</a>
+      <a href="#veille">Veille</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <!-- ============================ ACCUEIL / HERO ============================ -->
+  <header class="hero" id="accueil">
+    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+    <canvas id="net" aria-hidden="true"></canvas>
+
+    <div class="wrap hero-grid">
+      <div class="hero-content">
+        <span class="kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          BTS SIO · Option SISR · 2<sup>e</sup> année
+        </span>
+
+        <h1>Segoleine <span>SAH</span></h1>
+
+        <p class="lead">
+          En formation dans les <b>réseaux</b> et les <b>systèmes informatiques</b>, avec un intérêt particulier pour les métiers des réseaux et de la cybersécurité.
+        </p>
+
+        <div class="cta">
+          <a class="btn solid" href="#projets">
+            <span>Voir mes projets</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+
+          <a class="btn ghost" href="assets/CV_Segoleine_SAH.pdf" download="CV_Segoleine_SAH.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Télécharger mon CV</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Portrait + anneaux orbitaux + pastilles flottantes -->
+      <div class="photo-wrap" id="photoWrap">
+        <div class="photo-ring" aria-hidden="true"></div>
+        <div class="photo-orbit" aria-hidden="true">
+          <span class="orbit-dot orbit-dot-1"></span>
+          <span class="orbit-dot orbit-dot-2"></span>
+        </div>
+        <div class="photo-glow" aria-hidden="true"></div>
+        <div class="photo" id="photo">
+          <img src="assets/photo-cv.jpeg" alt="Portrait professionnel de Segoleine SAH" onerror="this.parentElement.classList.add('noimg')">
+          <div class="fallback" aria-hidden="true">SS</div>
+        </div>
+
+        <span class="chip-float c1" data-depth="18">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+          Réseaux
+        </span>
+        <span class="chip-float c2" data-depth="-22">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          Systèmes &amp; réseaux
+        </span>
+        <span class="chip-float c3" data-depth="14">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          Caméras IP
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================ PRÉSENTATION ============================ -->
+    <section id="presentation">
+      <div class="wrap">
+        <div class="section-head rv">
+          <div class="eyebrow">Accueil</div>
+          <h2>Qui <em>suis-je</em> ?</h2>
+          <p class="sub">Une présentation rapide de mon profil, de ma formation et de mon parcours en entreprise.</p>
+        </div>
+
+        <div class="grid2">
+          <article class="card rv">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Mon profil</h3>
+            <p>Je suis étudiante en deuxième année de BTS SIO, option SISR. Je me forme progressivement à l’administration des systèmes et des réseaux, ainsi qu’aux bases de la sécurité informatique.</p>
+            <p>Je souhaite continuer à apprendre, progresser et consolider mes compétences. Je m’intéresse particulièrement aux métiers des réseaux et de la cybersécurité, tout en prenant le temps de découvrir les différentes possibilités professionnelles de ces domaines.</p>
+          </article>
+
+          <article class="card rv rv-d1">
+            <div class="ico ico-rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3>Le BTS SIO, option SISR</h3>
+            <p>Le BTS « Services informatiques aux organisations » forme à l’assistance et à la gestion des services informatiques. L’option <b>SISR</b> (Solutions d’infrastructure, systèmes et réseaux) est orientée vers l’installation, l’administration, la maintenance et la sécurisation des infrastructures informatiques.</p>
+            <a class="link-accent" href="https://www.h3hitema.fr/formation/bts-sio-option-sisr/" target="_blank" rel="noopener">
+              <span>Consulter la formation BTS SIO SISR chez H3 HITEMA</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ COMPÉTENCES ============================ -->
+    <section id="competences" class="band-rose">
+      <div class="wrap">
+        <div class="section-head rv">
+          <div class="eyebrow">Compétences</div>
+          <h2>Ce que je <em>sais faire</em></h2>
+          <p class="sub">Des compétences techniques construites en cours et en stage, complétées par une vraie méthode de travail.</p>
+        </div>
+
+        <div class="skill-groups">
+          <article class="card skill-card rv">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h3>Réseaux · bases en cours d’acquisition</h3>
+            </div>
+            <ul class="pill-list">
+              <li>Adressage IPv4</li>
+              <li>Masques &amp; subnetting</li>
+              <li>Passerelles &amp; DNS</li>
+              <li>Adressage statique</li>
+              <li>VLAN &amp; segmentation</li>
+              <li>Ports access / trunk</li>
+              <li>Routage inter-VLAN</li>
+              <li>Routage dynamique RIPv2</li>
+              <li>Tests ping</li>
+            </ul>
+            <p class="skill-note">Niveau débutant : je connais les principes et je continue à pratiquer en cours et sur du matériel.</p>
+          </article>
+
+          <article class="card skill-card rv rv-d1">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+              </div>
+              <h3>Systèmes &amp; équipements</h3>
+            </div>
+            <ul class="pill-list">
+              <li>Switches Cisco &amp; Huawei</li>
+              <li>Caméras IP / PoE</li>
+              <li>Onduleurs UPS</li>
+              <li>Interface de gestion réseau</li>
+              <li>DHCP</li>
+              <li>RTSP</li>
+              <li>Supervision et tests</li>
+            </ul>
+            <p class="skill-note">Première expérience pratique acquise en cours et lors de mon stage.</p>
+          </article>
+
+          <article class="card skill-card rv rv-d2">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <h3>Développement &amp; outils</h3>
+            </div>
+            <ul class="pill-list">
+              <li>HTML / CSS</li>
+              <li>Visual Studio Code</li>
+              <li>Cisco Packet Tracer</li>
+              <li>PuTTY</li>
+              <li>Tftpd32</li>
+              <li>ContaCam</li>
+              <li>Application Reolink</li>
+              <li>Word / PowerPoint</li>
+            </ul>
+            <p class="skill-note">Utilisation des outils dans le cadre des exercices et des projets réalisés.</p>
+          </article>
+        </div>
+
+        <div class="soft">
+          <div class="soft-card rv">
+            <div class="soft-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div>
+              <strong>Rigueur &amp; organisation</strong>
+              <small>Des manipulations vérifiées et des résultats documentés.</small>
+            </div>
+          </div>
+
+          <div class="soft-card rv rv-d1">
+            <div class="soft-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>Gestion des priorités</strong>
+              <small>Savoir identifier et traiter les urgences dans le bon ordre.</small>
+            </div>
+          </div>
+
+          <div class="soft-card rv rv-d2">
+            <div class="soft-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+            </div>
+            <div>
+              <strong>Méthodes de travail structurées</strong>
+              <small>Je procède étape par étape, avec méthode et clarté.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ENTREPRISE / STAGE ============================ -->
+    <section id="entreprise">
+      <div class="wrap">
+        <div class="section-head rv">
+          <div class="eyebrow">Entreprise</div>
+          <h2>Mon stage chez <em>Learneo</em></h2>
+          <p class="sub">Technicienne Réseau &amp; Systèmes · Rueil-Malmaison · mai – juillet 2026.</p>
+        </div>
+
+        <div class="split">
+          <div class="tl">
+            <article class="card tl-item rv">
+              <span class="when">MISSION 01</span>
+              <h3>Vérification opérationnelle d’un parc d’onduleurs</h3>
+              <p>J’ai testé et validé plusieurs onduleurs APC Smart-UPS et un Eaton 5P 850. J’ai mesuré leur autonomie, remplacé des batteries et rédigé un rapport technique pour chaque appareil.</p>
+              <div class="material-grid">
+                <figure>
+                  <img src="assets/onduleur-apc.jpg" data-fallback="https://www.fibermart.co.kr/data/goods/18/2025/05/_temp_17479722618788view.jpg" alt="Onduleur APC Smart-UPS" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                  <figcaption>Onduleur APC Smart-UPS</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/onduleur-eaton.jpg" data-fallback="https://www.singular.com.cy/images/detailed/500/image_18715751000_01.jpg" alt="Onduleur Eaton 5P 850" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                  <figcaption>Onduleur Eaton 5P 850</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <article class="card tl-item rv">
+              <span class="when">MISSION 02</span>
+              <h3>Raccordement au réseau local des onduleurs</h3>
+              <p>J’ai reconfiguré les interfaces réseau des onduleurs pour les rendre accessibles et supervisables depuis le réseau local de l’entreprise.</p>
+            </article>
+
+            <article class="card tl-item rv">
+              <span class="when">MISSION 03</span>
+              <h3>Installation de caméras IP</h3>
+              <p>J’ai installé deux caméras Reolink sur un switch PoE Huawei. J’ai configuré les adresses IP fixes, la mise en cascade des switchs et l’accès à distance.</p>
+              <a class="link-accent" href="#projets">
+                <span>Voir le détail du projet</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </article>
+          </div>
+
+          <aside class="sticky-aside">
+            <div class="card rv">
+              <div class="ico ico-mint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              </div>
+              <h3>Mon réflexe de technicienne</h3>
+              <p>Lorsqu’un équipement ne communique pas sur le réseau, je vérifie d’abord son <b>adresse IP, son masque de sous-réseau, sa passerelle et son DNS</b>.</p>
+              <p>Cette méthode m’a notamment servi pendant le projet caméra : le PC et la caméra n’étaient pas initialement sur le même réseau. J’ai corrigé l’adressage puis vérifié la communication avec un ping.</p>
+
+              <!-- Mini-console de diagnostic interactive -->
+              <div class="diag-widget" aria-label="Checklist interactive de diagnostic réseau">
+                <div class="diag-bar">
+                  <div class="diag-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <button type="button" class="diag-btn" id="runDiag">▶ Tester la méthode</button>
+                </div>
+                <ul class="diag-steps" id="diagSteps">
+                  <li class="done"><span>01. Adresse IPv4</span><span class="status">OK</span></li>
+                  <li class="done"><span>02. Masque (/24)</span><span class="status">OK</span></li>
+                  <li class="done"><span>03. Passerelle</span><span class="status">OK</span></li>
+                  <li class="done"><span>04. Serveur DNS</span><span class="status">OK</span></li>
+                  <li class="done"><span>05. Test Ping</span><span class="status">1 ms ✓</span></li>
+                </ul>
+              </div>
+
+              <div class="tags">
+                <span class="tag">IP</span>
+                <span class="tag">Masque</span>
+                <span class="tag">Passerelle</span>
+                <span class="tag">DNS</span>
+                <span class="tag">Ping</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ÉCOLE / FORMATION ============================ -->
+    <section id="ecole" class="band-violet">
+      <div class="wrap">
+        <div class="section-head rv">
+          <div class="eyebrow">École</div>
+          <h2>Ma <em>formation</em></h2>
+          <p class="sub">Mon parcours académique orienté vers les systèmes, les réseaux et la cybersécurité.</p>
+        </div>
+
+        <article class="school-intro card rv">
+          <div class="school-top">
+            <div class="school-brand">
+              <div class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+              </div>
+              <h3>H3 HITEMA</h3>
+            </div>
+
+            <a class="school-site-pill" href="https://www.h3hitema.fr/" target="_blank" rel="noopener">
+              <span>Visiter le site officiel de H3 HITEMA</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+
+          <p>H3 HITEMA est un établissement d’enseignement supérieur spécialisé dans les formations aux métiers de l’informatique et du numérique. Son offre comprend notamment des parcours en systèmes, réseaux et cybersécurité.</p>
+        </article>
+
+        <div class="tl tl-wide">
+          <article class="card tl-item rv">
+            <span class="when">2026 – 2027</span>
+            <h3>BTS SIO option SISR · 2<sup>e</sup> année</h3>
+            <p class="where">H3 HITEMA</p>
+            <p>Approfondissement de l’administration des systèmes et réseaux, de la conception et de l’exploitation d’infrastructures, ainsi que de leur sécurisation.</p>
+          </article>
+
+          <article class="card tl-item rv">
+            <span class="when">2025 – 2026</span>
+            <h3>BTS SIO option SISR · 1<sup>re</sup> année</h3>
+            <p class="where">ECOR Éducation · Nanterre</p>
+            <p>Acquisition des bases : adressage IP, subnetting, découverte des VLAN, configuration de switches et routeurs, premiers tests de connectivité et initiation au routage.</p>
+          </article>
+
+          <article class="card tl-item rv">
+            <span class="when">2024 – 2025</span>
+            <h3>Baccalauréat scientifique</h3>
+            <p class="where">Groupe Scolaire ATLAS · Brazzaville</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ATELIER PRO / PROJETS ============================ -->
+    <section id="projets">
+      <div class="wrap">
+        <div class="section-head rv">
+          <div class="eyebrow">Atelier pro</div>
+          <h2>Mes <em>projets</em></h2>
+          <p class="sub">Un projet mené en entreprise et deux projets scolaires réalisés pendant ma première année.</p>
+        </div>
+
+        <!-- Projet phare -->
+        <article class="card project rv">
+          <div class="project-head">
+            <span class="badge">Projet en entreprise · mai à juillet 2026</span>
+            <h3>Système de caméras de surveillance IP</h3>
+            <p>Installation de deux caméras Reolink dans les locaux de l’entreprise, avec alimentation PoE et visualisation des flux sur un PC à l’aide de ContaCam.</p>
+          </div>
+
+          <div class="project-body">
+            <figure class="diagram">
+              <svg viewBox="0 0 920 420" role="img" aria-label="Schéma interactif du réseau : deux caméras Reolink raccordées au switch PoE Huawei dans la salle serveur, puis au PC Windows sous ContaCam.">
+                <defs>
+                  <linearGradient id="switchGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3D21C9"/>
+                    <stop offset="100%" stop-color="#6B4DF7"/>
+                  </linearGradient>
+                  <linearGradient id="pcGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2B2166"/>
+                    <stop offset="100%" stop-color="#4B2CE0"/>
+                  </linearGradient>
+                </defs>
+
+                <g font-family="DM Sans, sans-serif">
+                  <!-- Zone 1 : Locaux -->
+                  <rect x="22" y="24" width="270" height="372" rx="22" fill="#EFEAFF" stroke="#D7CEFA" stroke-width="2"/>
+                  <text x="157" y="56" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1E1640" letter-spacing="0.6">LOCAUX DE L’ENTREPRISE</text>
+
+                  <!-- Noeud Caméra 1 -->
+                  <g class="svg-node selected" tabindex="0" data-title="Caméra 1 · Reolink RLC-520A" data-desc="Caméra IP dôme 5MP alimentée en PoE (données + électricité sur un seul câble Ethernet RJ45) avec adresse IP fixe.">
+                    <rect class="node-box" x="50" y="90" width="210" height="82" rx="14" fill="#FFFFFF" stroke="#C8BDF7" stroke-width="2"/>
+                    <circle cx="84" cy="131" r="18" fill="#5E3FF5"/>
+                    <circle cx="84" cy="131" r="8" fill="#6EF7C8"/>
+                    <text x="171" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#1E1640">Caméra 1</text>
+                    <text x="171" y="146" text-anchor="middle" font-size="12" fill="#433A6B">Reolink RLC-520A</text>
+                  </g>
+
+                  <!-- Noeud Caméra 2 -->
+                  <g class="svg-node" tabindex="0" data-title="Caméra 2 · Reolink RLC-520A" data-desc="Seconde caméra PoE raccordée via les prises Ethernet murales, configurée sur le même sous-réseau local et diffusant en RTSP.">
+                    <rect class="node-box" x="50" y="218" width="210" height="82" rx="14" fill="#FFFFFF" stroke="#C8BDF7" stroke-width="2"/>
+                    <circle cx="84" cy="259" r="18" fill="#EC4899"/>
+                    <circle cx="84" cy="259" r="8" fill="#FFE4D9"/>
+                    <text x="171" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#1E1640">Caméra 2</text>
+                    <text x="171" y="274" text-anchor="middle" font-size="12" fill="#433A6B">Reolink RLC-520A</text>
+                  </g>
+
+                  <rect x="68" y="332" width="178" height="42" rx="10" fill="#FFFFFF" stroke="#D7CEFA"/>
+                  <text x="157" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#4B2CE0">Prises Ethernet murales</text>
+
+                  <!-- Zone 2 : Salle serveur -->
+                  <rect x="335" y="24" width="300" height="372" rx="22" fill="#F8F5FF" stroke="#D7CEFA" stroke-width="2"/>
+                  <text x="485" y="56" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1E1640" letter-spacing="0.6">SALLE SERVEUR</text>
+
+                  <!-- Noeud Switch PoE -->
+                  <g class="svg-node" tabindex="0" data-title="Switch PoE · Huawei eKit S220-8P4S" data-desc="Switch administrable PoE qui alimente directement les deux caméras, gère la mise en cascade et relie les prises murales au réseau local.">
+                    <rect class="node-box" x="380" y="150" width="210" height="118" rx="18" fill="url(#switchGrad)" stroke="transparent" stroke-width="2"/>
+                    <text x="485" y="191" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">Switch PoE</text>
+                    <text x="485" y="214" text-anchor="middle" font-size="13" fill="#E8E1FF">Huawei eKit S220-8P4S</text>
+                    <g fill="#6EF7C8">
+                      <rect class="led-blink" x="415" y="236" width="16" height="8" rx="2"/>
+                      <rect class="led-blink-2" x="439" y="236" width="16" height="8" rx="2"/>
+                      <rect class="led-blink-3" x="463" y="236" width="16" height="8" rx="2"/>
+                      <rect class="led-blink" x="487" y="236" width="16" height="8" rx="2"/>
+                      <rect class="led-blink-2" x="511" y="236" width="16" height="8" rx="2"/>
+                    </g>
+                  </g>
+
+                  <text x="485" y="308" text-anchor="middle" font-size="13" fill="#433A6B">Les prises des locaux sont</text>
+                  <text x="485" y="327" text-anchor="middle" font-size="13" fill="#433A6B">raccordées au switch en baie</text>
+
+                  <!-- Zone 3 : Poste de gestion -->
+                  <rect x="680" y="24" width="218" height="372" rx="22" fill="#EFEAFF" stroke="#D7CEFA" stroke-width="2"/>
+                  <text x="789" y="56" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1E1640" letter-spacing="0.6">POSTE DE GESTION</text>
+
+                  <!-- Noeud PC Windows -->
+                  <g class="svg-node" tabindex="0" data-title="Poste Windows · ContaCam" data-desc="Poste de supervision récupérant les flux vidéo RTSP en continu sur le réseau local, testé avec Tftpd32 et ping IPv4.">
+                    <rect class="node-box" x="715" y="150" width="148" height="114" rx="18" fill="url(#pcGrad)" stroke="transparent" stroke-width="2"/>
+                    <rect x="758" y="169" width="62" height="43" rx="6" fill="#E6FFF8"/>
+                    <rect x="765" y="176" width="48" height="29" rx="3" fill="#10B981"/>
+                    <path d="M780 215 V222 M798 215 V222 M772 224 H806" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                    <text x="789" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">PC Windows</text>
+                  </g>
+
+                  <text x="789" y="294" text-anchor="middle" font-size="16" font-weight="700" fill="#5E3FF5">ContaCam</text>
+                  <text x="789" y="315" text-anchor="middle" font-size="12.5" fill="#433A6B">Flux vidéo RTSP</text>
+
+                  <!-- Liaisons réseau animées -->
+                  <g fill="none" stroke="#D3F6EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M260 131 H308 V192 H380"/>
+                    <path d="M260 259 H308 V228 H380"/>
+                    <path d="M590 210 H715"/>
+                  </g>
+                  <g fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="flow-line" d="M260 131 H308 V192 H380"/>
+                    <path class="flow-line" d="M260 259 H308 V228 H380"/>
+                    <path class="flow-line" d="M590 210 H715"/>
+                  </g>
+
+                  <g font-size="12" font-weight="700" fill="#5E3FF5">
+                    <text x="312" y="114" text-anchor="middle">PoE / Ethernet</text>
+                    <text x="312" y="280" text-anchor="middle">PoE / Ethernet</text>
+                    <text x="652" y="194" text-anchor="middle">Flux RTSP</text>
+                  </g>
+
+                  <text x="485" y="378" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3B1FC4">PoE : alimentation électrique + données sur le même câble Ethernet (cliquez sur un équipement)</text>
+                </g>
+              </svg>
+
+              <!-- Barre d'inspection interactive -->
+              <div class="diagram-inspector" id="diagramInspector" aria-live="polite">
+                <span class="diagram-inspector-dot" aria-hidden="true"></span>
+                <strong id="inspectorTitle">Caméra 1 · Reolink RLC-520A</strong>
+                <span id="inspectorDesc">Caméra IP dôme 5MP alimentée en PoE (données + électricité sur un seul câble Ethernet RJ45) avec adresse IP fixe.</span>
+              </div>
+
+              <figcaption>Schéma de l’installation : les caméras sont raccordées aux prises Ethernet des locaux, reliées au switch PoE en salle serveur, puis consultées depuis le poste Windows sous ContaCam.</figcaption>
+            </figure>
+
+            <div class="tags">
+              <span class="tag">Reolink RLC-520A</span>
+              <span class="tag">Huawei eKit S220-8P4S</span>
+              <span class="tag">PoE</span>
+              <span class="tag">IPv4</span>
+              <span class="tag">DHCP</span>
+              <span class="tag">Tftpd32</span>
+              <span class="tag">RTSP</span>
+              <span class="tag">ContaCam</span>
+            </div>
+
+            <div class="doc-box">
+              <div class="doc-txt">
+                <span class="doc-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+                <div>
+                  <h4>Documentation technique</h4>
+                  <p>Procédure complète d’installation, d’adressage et de mise en service</p>
+                </div>
+              </div>
+              <a class="btn-dl-circle" href="assets/Documentation_Cameras_IP.pdf" download title="Télécharger la documentation Caméras IP (PDF)" aria-label="Télécharger la documentation technique Caméras IP">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Projets scolaires -->
+        <div class="school-projects">
+          <article class="card rv">
+            <div>
+              <span class="badge badge-dark">Projet scolaire · première année</span>
+              <h3 style="margin-top:14px">Routage inter-VLAN sur matériel Cisco</h3>
+              <p style="margin-top:10px">Ce projet consistait à segmenter le réseau en deux VLAN pour séparer deux groupes d’utilisateurs, puis à permettre leur communication par un routeur Cisco 1941 configuré en router-on-a-stick. J’ai créé les VLAN, configuré les ports access et le trunk 802.1Q, puis les sous-interfaces et les passerelles, avant de valider par des tests ping.</p>
+              <div class="tags">
+                <span class="tag">VLAN</span>
+                <span class="tag">Trunk 802.1Q</span>
+                <span class="tag">Cisco 1941</span>
+                <span class="tag">PuTTY</span>
+              </div>
+            </div>
+
+            <div class="doc-box">
+              <div class="doc-txt">
+                <span class="doc-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+                <div><h4>Documentation technique</h4></div>
+              </div>
+              <a class="btn-dl-circle" href="assets/Documentation_Routage_inter-VLAN.pdf" download title="Télécharger la documentation Routage inter-VLAN (PDF)" aria-label="Télécharger la documentation technique Routage inter-VLAN">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="card rv rv-d1">
+            <div>
+              <span class="badge badge-dark">Projet scolaire · première année</span>
+              <h3 style="margin-top:14px">Routage dynamique RIPv2</h3>
+              <p style="margin-top:10px">Sur Cisco Packet Tracer, j’ai configuré trois routeurs pour qu’ils apprennent automatiquement les routes des autres réseaux avec RIPv2. J’ai déclaré les réseaux, ajouté une route par défaut, configuré les interfaces passives vers les PC et vérifié la table de routage ainsi que la connectivité entre les postes.</p>
+              <div class="tags">
+                <span class="tag">RIPv2</span>
+                <span class="tag">Packet Tracer</span>
+                <span class="tag">Route par défaut</span>
+                <span class="tag">passive-interface</span>
+              </div>
+            </div>
+
+            <div class="doc-box">
+              <div class="doc-txt">
+                <span class="doc-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+                <div><h4>Documentation technique</h4></div>
+              </div>
+              <a class="btn-dl-circle" href="assets/Documentation_RIPv2.pdf" download title="Télécharger la documentation RIPv2 (PDF)" aria-label="Télécharger la documentation technique RIPv2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DOSSIERS E5 & E6 ============================ -->
+    <section id="dossier" class="band-rose">
+      <div class="wrap">
+        <div class="section-head rv">
+          <div class="eyebrow">Épreuve E5 &amp; E6</div>
+          <h2>Mes <em>dossiers E5 &amp; E6</em></h2>
+          <p class="sub">Les deux documents officiels qui présentent l’ensemble de mes réalisations professionnelles.</p>
+        </div>
+
+        <div class="dl-grid">
+          <article class="card dl-card rv">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
+            </div>
+            <h3>Tableau de synthèse</h3>
+            <p>Vue d’ensemble de mes réalisations professionnelles et des compétences couvertes.</p>
+            <a class="btn-dl-circle" href="assets/Tableau_de_synthese_E5.pdf" download title="Télécharger le Tableau de synthèse E5 (PDF)" aria-label="Télécharger le Tableau de synthèse E5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </article>
+
+          <article class="card dl-card rv rv-d1">
+            <div class="ico ico-rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+            </div>
+            <h3>Fiches descriptives</h3>
+            <p>Une fiche détaillée pour chaque réalisation technique menée en cours ou en stage.</p>
+            <a class="btn-dl-circle" href="assets/Fiches_descriptives_E5.pdf" download title="Télécharger les Fiches descriptives E5 (PDF)" aria-label="Télécharger les Fiches descriptives E5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ VEILLE ============================ -->
+    <section id="veille" class="band-violet">
+      <div class="wrap">
+        <div class="section-head rv">
+          <div class="eyebrow">Veille</div>
+          <h2>Veille <em>technologique &amp; juridique</em></h2>
+          <p class="sub">Les thèmes sont en cours de sélection : cette section sera enrichie prochainement.</p>
+        </div>
+
+        <div class="grid2">
+          <article class="card soon rv">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+            </div>
+            <h3>Veille technologique</h3>
+            <p>Thème à définir</p>
+            <span class="tag">À venir</span>
+          </article>
+
+          <article class="card soon rv rv-d1">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+            </div>
+            <h3>Veille juridique</h3>
+            <p>Thème à définir</p>
+            <span class="tag">À venir</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT ============================ -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact rv">
+          <div class="contact-inner">
+            <div class="contact-copy">
+              <div class="eyebrow">Contact</div>
+              <h2>Travaillons <em>ensemble</em></h2>
+              <p>N’hésitez pas à me contacter par e-mail ou sur LinkedIn pour échanger autour de mon parcours et de mes projets.</p>
+            </div>
+
+            <div class="contact-links">
+              <a href="mailto:gloiresah07@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>gloiresah07@gmail.com</span>
+              </a>
+
+              <!-- Remplace # par l'URL complète de ton profil LinkedIn -->
+              <a class="alt" href="#" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                <span>LinkedIn · Segoleine SAH</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2026 Segoleine SAH · BTS SIO SISR · H3 HITEMA Paris · Tous droits réservés
+    </div>
+  </footer>
+
+  <!-- Bouton retour en haut -->
+  <button type="button" class="to-top" id="toTop" aria-label="Revenir en haut de la page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Scripts interactifs -->
+  <script src="script.js" defer></script>
+</body>
+</html>
